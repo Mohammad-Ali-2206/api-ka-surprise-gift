@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Surprise</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            background:
+                radial-gradient(circle at center,
+                    #4b101e 0%,
+                    #1b070d 45%,
+                    #050204 100%);
+
+            color: white;
+        }
+
+        /* Background glow */
+
+        .glow {
+            position: fixed;
+
+            width: 500px;
+            height: 500px;
+
+            background: rgba(255, 200, 80, 0.08);
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+
+            animation: glow 4s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                transform: scale(.8);
+                opacity: .6;
+            }
+
+            to {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* Main container */
+
+        .container {
+            position: relative;
+
+            width: 100%;
+
+            text-align: center;
+
+            z-index: 5;
+        }
+
+        .heading {
+            color: #f6d36b;
+
+            font-size: 28px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 40px;
+
+            text-shadow:
+                0 0 20px rgba(255, 210, 100, .5);
+        }
+
+        /* =========================
+           BOX SCENE
+        ========================= */
+
+        .scene {
+            position: relative;
+
+            width: 330px;
+            height: 330px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* =========================
+           BIG BOX
+        ========================= */
+
+        .box {
+            position: absolute;
+
+            bottom: 30px;
+
+            width: 240px;
+            height: 170px;
+
+            background:
+                linear-gradient(135deg,
+                    #a91f35,
+                    #d2384d);
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 25px 40px rgba(0, 0, 0, .55);
+
+            transition: .8s;
+
+            z-index: 1;
+        }
+
+        /* Vertical ribbon */
+
+        .box .vertical-ribbon {
+            position: absolute;
+
+            left: 92px;
+            top: 0;
+
+            width: 56px;
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #c69422,
+                    #ffe58b,
+                    #c69422);
+        }
+
+        /* Horizontal ribbon */
+
+        .box .horizontal-ribbon {
+            position: absolute;
+
+            top: 57px;
+            left: 0;
+
+            width: 100%;
+            height: 45px;
+
+            background:
+                linear-gradient(180deg,
+                    #c69422,
+                    #ffe58b,
+                    #c69422);
+        }
+
+        /* Big lid */
+
+        .lid {
+            position: absolute;
+
+            width: 270px;
+            height: 55px;
+
+            left: -15px;
+            top: -35px;
+
+            background:
+                linear-gradient(135deg,
+                    #b32239,
+                    #e2475b);
+
+            border-radius: 7px;
+
+            box-shadow:
+                0 8px 15px rgba(0, 0, 0, .45);
+
+            transform-origin: left bottom;
+
+            transition:
+                transform 1s,
+                opacity .6s;
+
+            z-index: 10;
+        }
+
+        .lid::after {
+            content: "";
+
+            position: absolute;
+
+            left: 108px;
+            top: 0;
+
+            width: 54px;
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #c69422,
+                    #ffe58b,
+                    #c69422);
+        }
+
+        /* Big box opens */
+
+        .box.open {
+            transform:
+                translateY(25px) scale(.9);
+        }
+
+        .box.open .lid {
+            transform:
+                translate(-45px, -80px) rotate(-25deg);
+
+            opacity: .2;
+        }
+
+        /* =========================
+           SECOND BOX
+        ========================= */
+
+        .small-box-1 {
+            position: absolute;
+
+            width: 175px;
+            height: 125px;
+
+            bottom: 50px;
+
+            background:
+                linear-gradient(135deg,
+                    #7024a0,
+                    #a84dcc);
+
+            border-radius: 7px;
+
+            box-shadow:
+                0 18px 30px rgba(0, 0, 0, .5);
+
+            opacity: 0;
+
+            transform:
+                translateY(100px) scale(.5);
+
+            transition:
+                1s cubic-bezier(.2, .8, .2, 1);
+
+            z-index: 4;
+        }
+
+        .small-box-1.show {
+            opacity: 1;
+
+            transform:
+                translateY(0) scale(1);
+        }
+
+        .small-box-1::before {
+            content: "";
+
+            position: absolute;
+
+            left: 65px;
+            top: 0;
+
+            width: 42px;
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #d19b28,
+                    #ffe78b,
+                    #d19b28);
+        }
+
+        .small-box-1::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 42px;
+
+            width: 100%;
+            height: 30px;
+
+            background:
+                linear-gradient(180deg,
+                    #d19b28,
+                    #ffe78b,
+                    #d19b28);
+        }
+
+        /* Second lid */
+
+        .small-lid-1 {
+            position: absolute;
+
+            width: 195px;
+            height: 38px;
+
+            left: -10px;
+            top: -27px;
+
+            background:
+                linear-gradient(135deg,
+                    #8130ad,
+                    #b65adb);
+
+            border-radius: 6px;
+
+            z-index: 10;
+
+            transition: 1s;
+
+            transform-origin: left bottom;
+        }
+
+        .small-lid-1::after {
+            content: "";
+
+            position: absolute;
+
+            left: 77px;
+            top: 0;
+
+            width: 40px;
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #d19b28,
+                    #ffe78b,
+                    #d19b28);
+        }
+
+        .small-box-1.open .small-lid-1 {
+            transform:
+                translate(-35px, -60px) rotate(-28deg);
+
+            opacity: .2;
+        }
+
+        /* =========================
+           THIRD BOX
+        ========================= */
+
+        .small-box-2 {
+            position: absolute;
+
+            width: 120px;
+            height: 88px;
+
+            bottom: 68px;
+
+            background:
+                linear-gradient(135deg,
+                    #156c8a,
+                    #2399b8);
+
+            border-radius: 6px;
+
+            box-shadow:
+                0 15px 25px rgba(0, 0, 0, .5);
+
+            opacity: 0;
+
+            transform:
+                translateY(80px) scale(.4);
+
+            transition:
+                1s cubic-bezier(.2, .8, .2, 1);
+
+            z-index: 8;
+        }
+
+        .small-box-2.show {
+            opacity: 1;
+
+            transform:
+                translateY(0) scale(1);
+        }
+
+        .small-box-2::before {
+            content: "";
+
+            position: absolute;
+
+            left: 45px;
+            top: 0;
+
+            width: 30px;
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #d19b28,
+                    #ffe78b,
+                    #d19b28);
+        }
+
+        .small-box-2::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 30px;
+
+            width: 100%;
+            height: 24px;
+
+            background:
+                linear-gradient(180deg,
+                    #d19b28,
+                    #ffe78b,
+                    #d19b28);
+        }
+
+        /* Third lid */
+
+        .small-lid-2 {
+            position: absolute;
+
+            width: 136px;
+            height: 30px;
+
+            left: -8px;
+            top: -22px;
+
+            background:
+                linear-gradient(135deg,
+                    #197b9a,
+                    #2cabc7);
+
+            border-radius: 5px;
+
+            z-index: 10;
+
+            transition: 1s;
+
+            transform-origin: left bottom;
+        }
+
+        .small-lid-2::after {
+            content: "";
+
+            position: absolute;
+
+            left: 53px;
+            top: 0;
+
+            width: 30px;
+            height: 100%;
+
+            background:
+                linear-gradient(90deg,
+                    #d19b28,
+                    #ffe78b,
+                    #d19b28);
+        }
+
+        .small-box-2.open .small-lid-2 {
+            transform:
+                translate(-25px, -50px) rotate(-30deg);
+
+            opacity: .2;
+        }
+
+        /* =========================
+           PREMIUM SURPRISE PAPER
+        ========================= */
+
+        .paper {
+            position: absolute;
+
+            width: 280px;
+            min-height: 330px;
+
+            left: 25px;
+            bottom: 40px;
+
+            padding: 30px 25px;
+
+            background:
+                linear-gradient(135deg,
+                    #fffdf4 0%,
+                    #fff8df 45%,
+                    #f3dfaa 100%);
+
+            color: #4b2b25;
+
+            border-radius: 4px;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, .65),
+                0 0 35px rgba(255, 215, 120, .18);
+
+            opacity: 0;
+
+            transform:
+                translateY(120px) scale(.45) rotate(0deg);
+
+            transition:
+                1.4s cubic-bezier(.16, .8, .2, 1);
+
+            z-index: 30;
+
+            overflow: hidden;
+        }
+
+        .paper.show {
+            opacity: 1;
+
+            transform:
+                translateY(-25px) scale(1) rotate(0deg);
+        }
+
+        /* Paper borders */
+
+        .paper::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 10px;
+
+            border:
+                1px solid rgba(173, 128, 43, .65);
+
+            pointer-events: none;
+        }
+
+        .paper::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 15px;
+
+            border:
+                1px dashed rgba(173, 128, 43, .35);
+
+            pointer-events: none;
+        }
+
+        /* Glow */
+
+        .paper-glow {
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            top: -70px;
+            right: -70px;
+
+            background:
+                rgba(255, 210, 90, .16);
+
+            border-radius: 50%;
+
+            filter: blur(25px);
+        }
+
+        /* Top */
+
+        .paper-top {
+            position: relative;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 18px;
+
+            font-size: 13px;
+
+            color: #b58a2c;
+
+            z-index: 2;
+        }
+
+        .tiny-heart {
+            font-size: 20px;
+
+            color: #a5283d;
+
+            animation:
+                heartBeat 1.4s infinite;
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        /* Paper heading */
+
+        .paper-title {
+            position: relative;
+
+            margin-top: 10px;
+
+            text-align: center;
+
+            font-family:
+                "Brush Script MT",
+                "Segoe Script",
+                cursive;
+
+            font-size: 30px;
+
+            color: #8d2637;
+
+            z-index: 2;
+        }
+
+        /* Divider */
+
+        .paper-line {
+            position: relative;
+
+            width: 100px;
+
+            height: 1px;
+
+            margin: 10px auto 18px;
+
+            background:
+                linear-gradient(90deg,
+                    transparent,
+                    #bd9235,
+                    transparent);
+
+            z-index: 2;
+        }
+
+        /* Message */
+
+        .paper-message {
+            position: relative;
+
+            text-align: center;
+
+            z-index: 2;
+        }
+
+        .main-message {
+            font-family: Georgia, serif;
+
+            font-size: 19px;
+
+            line-height: 1.45;
+
+            color: #522821;
+        }
+
+        .main-message span {
+            color: #9c2538;
+
+            font-weight: bold;
+        }
+
+        /* Truck */
+
+        .truck {
+            font-size: 31px;
+
+            margin: 9px 0;
+
+            animation:
+                truckMove 2.5s ease-in-out infinite;
+        }
+
+        @keyframes truckMove {
+
+            0%,
+            100% {
+                transform: translateX(-4px);
+            }
+
+            50% {
+                transform: translateX(4px);
+            }
+        }
+
+        /* Paragraph */
+
+        .paper-message p {
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            color: #70544b;
+
+            margin-top: 3px;
+        }
+
+        .paper-message p b {
+            color: #8d2637;
+        }
+
+        /* Waiting box */
+
+        .wait-box {
+            margin: 18px auto 0;
+
+            padding: 11px 12px;
+
+            width: 90%;
+
+            background:
+                rgba(255, 255, 255, .42);
+
+            border:
+                1px solid rgba(179, 137, 55, .35);
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
+            line-height: 1.55;
+
+            color: #76533d;
+
+            box-shadow:
+                inset 0 0 15px rgba(177, 133, 45, .06);
+        }
+
+        .wait-box span {
+            color: #b38a2e;
+
+            margin: 0 5px;
+
+            font-size: 15px;
+        }
+
+        .wait-box strong {
+            color: #8e2638;
+
+            font-size: 14px;
+        }
+
+        /* Bottom */
+
+        .paper-bottom {
+            position: absolute;
+
+            bottom: 18px;
+
+            left: 0;
+
+            width: 100%;
+
+            text-align: center;
+
+            font-family:
+                "Brush Script MT",
+                "Segoe Script",
+                cursive;
+
+            font-size: 15px;
+
+            color: #a17a35;
+
+            z-index: 2;
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .open-btn {
+            margin-top: 25px;
+
+            padding: 14px 38px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(135deg,
+                    #d3a126,
+                    #ffe789,
+                    #c28b18);
+
+            color: #351807;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 25px rgba(255, 215, 100, .25);
+
+            transition: .3s;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.06);
+
+            box-shadow:
+                0 5px 35px rgba(255, 215, 100, .55);
+        }
+
+        .open-btn:active {
+            transform: scale(.95);
+        }
+
+        .open-btn:disabled {
+            opacity: .7;
+
+            cursor: default;
+        }
+
+        /* Counter */
+
+        .counter {
+            margin-top: 12px;
+
+            color: #c7b7a4;
+
+            font-size: 13px;
+
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           CONFETTI
+        ========================= */
+
+        .confetti {
+            position: fixed;
+
+            top: -20px;
+
+            width: 7px;
+            height: 12px;
+
+            z-index: 50;
+
+            animation:
+                fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform:
+                    translateY(110vh) rotate(720deg);
+
+                opacity: 0;
+            }
+        }
+
+        /* Mobile */
+
+        @media(max-width:600px) {
+
+            .heading {
+                font-size: 21px;
+
+                margin-bottom: 20px;
+            }
+
+            .scene {
+                transform: scale(.78);
+            }
+
+            .open-btn {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="glow"></div>
+
+
+    <div class="container">
+
+        <div class="heading">
+            ✨ A LITTLE SURPRISE FOR YOU ✨
+        </div>
+
+
+        <div class="scene">
+
+            <!-- =========================
+             BIG BOX
+        ========================= -->
+
+            <div class="box" id="bigBox">
+
+                <div class="vertical-ribbon"></div>
+
+                <div class="horizontal-ribbon"></div>
+
+                <div class="lid"></div>
+
+            </div>
+
+
+            <!-- =========================
+             SECOND BOX
+        ========================= -->
+
+            <div class="small-box-1" id="smallBox1">
+
+                <div class="small-lid-1"></div>
+
+            </div>
+
+
+            <!-- =========================
+             THIRD BOX
+        ========================= -->
+
+            <div class="small-box-2" id="smallBox2">
+
+                <div class="small-lid-2"></div>
+
+            </div>
+
+
+            <!-- =========================
+             FINAL PAPER
+        ========================= -->
+
+            <div class="paper" id="paper">
+
+                <div class="paper-glow"></div>
+
+
+                <div class="paper-top">
+
+                    <span>✦</span>
+
+                    <span class="tiny-heart">
+                        ♥
+                    </span>
+
+                    <span>✦</span>
+
+                </div>
+
+
+                <div class="paper-title">
+                    A Little Surprise
+                </div>
+
+
+                <div class="paper-line"></div>
+
+
+                <div class="paper-message">
+
+                    <div class="main-message">
+
+                        Aapka Gift<br>
+
+                        <span>
+                            Raste Mein Hai...
+                        </span>
+
+                    </div>
+
+                    <p>
+
+                        Bohat Jald<br>
+
+                        Yeh Khoobsurat Surprise<br>
+
+                        <b>
+                            Aap Tak Pohanch Jayega.
+                        </b>
+
+                    </p>
+
+
+                    <div class="wait-box">
+
+                        Bara-E-Meherbani<br>
+
+                        <strong>
+                            Thora Sa Intezaar Farmaiye
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="paper-bottom">
+
+                    With A Little Surprise
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button class="open-btn" id="openBtn">
+
+            OPEN BOX
+
+        </button>
+
+
+        <div class="counter" id="counter">
+
+            Pehla Surprise Baqi Hai...
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const bigBox =
+            document.getElementById("bigBox");
+
+        const smallBox1 =
+            document.getElementById("smallBox1");
+
+        const smallBox2 =
+            document.getElementById("smallBox2");
+
+        const paper =
+            document.getElementById("paper");
+
+        const button =
+            document.getElementById("openBtn");
+
+        const counter =
+            document.getElementById("counter");
+
+
+        let step = 0;
+
+
+        button.addEventListener("click", function () {
+
+            step++;
+
+
+            /* =========================
+               FIRST OPEN
+            ========================= */
+
+            if (step === 1) {
+
+                bigBox.classList.add("open");
+
+
+                setTimeout(function () {
+
+                    smallBox1.classList.add("show");
+
+                }, 700);
+
+
+                button.innerHTML =
+                    "OPEN THE NEXT BOX";
+
+
+                counter.innerHTML =
+                    "Ek Aur Surprise Andar Hai...";
+
+
+                confetti(20);
+
+            }
+
+
+            /* =========================
+               SECOND OPEN
+            ========================= */
+
+            else if (step === 2) {
+
+                smallBox1.classList.add("open");
+
+
+                setTimeout(function () {
+
+                    smallBox2.classList.add("show");
+
+                }, 700);
+
+
+                button.innerHTML =
+                    "OPEN AGAIN";
+
+
+                counter.innerHTML =
+                    "Ab Bas Ek Chhota Sa Surprise Baqi Hai...";
+
+
+                confetti(25);
+
+            }
+
+
+            /* =========================
+               THIRD OPEN
+            ========================= */
+
+            else if (step === 3) {
+
+                smallBox2.classList.add("open");
+
+
+                setTimeout(function () {
+
+                    paper.classList.add("show");
+
+                }, 700);
+
+
+                button.innerHTML =
+                    "SURPRISE UNLOCKED";
+
+
+                counter.innerHTML =
+                    "✨ Gift Ka Intezaar Kijiye ✨";
+
+
+                button.disabled = true;
+
+
+                confetti(100);
+
+            }
+
+        });
+
+
+        /* =========================
+           CONFETTI FUNCTION
+        ========================= */
+
+        function confetti(amount) {
+
+            for (let i = 0; i < amount; i++) {
+
+                const piece =
+                    document.createElement("div");
+
+
+                piece.className =
+                    "confetti";
+
+
+                piece.style.left =
+                    Math.random() * 100 + "vw";
+
+
+                piece.style.background =
+                    [
+                        "#f6d36b",
+                        "#d83b52",
+                        "#ffffff",
+                        "#9f4ed1",
+                        "#36a8c4"
+                    ][
+                    Math.floor(
+                        Math.random() * 5
+                    )
+                    ];
+
+
+                piece.style.animationDuration =
+                    (2 + Math.random() * 3) + "s";
+
+
+                piece.style.animationDelay =
+                    Math.random() + "s";
+
+
+                document.body.appendChild(piece);
+
+
+                setTimeout(function () {
+
+                    piece.remove();
+
+                }, 5000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
